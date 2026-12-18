@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shopora — thoughtful finds, everyday essentials and more.">
+  <title>Shopora | Discover your next favourite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">A little something for you — enjoy 10% off your first order with code <b>HELLO10</b></div>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Shopora home">shopora<span>.</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-btn account-btn" id="accountBtn" aria-label="Account">♙</button>
+      <button class="icon-btn bag-btn" id="cartBtn" aria-label="Shopping cart">♧<span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="search-panel hidden" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
+    <button class="primary-btn" id="searchSubmit">Search</button>
+  </section>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT</p>
+        <h1>Find your<br><em>kind of</em> lovely.</h1>
+        <p class="hero-text">Good things, thoughtfully picked. Discover pieces that make everyday life feel a little more special.</p>
+        <a class="primary-btn" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span> Loved by happy shoppers</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection"></div>
+        <div class="floating-card"><span>THE NEW</span><b>Season<br>essentials</b><small>Made for your everyday</small></div>
+        <div class="hero-circle">SHOP<br>YOUR<br>MOOD</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span>✦</span><b>Curated finds</b><small>Picked with care</small></div>
+      <div><span>♡</span><b>Made for you</b><small>Everyday favourites</small></div>
+      <div><span>↗</span><b>Easy checkout</b><small>Simple & secure demo</small></div>
+      <div><span>☼</span><b>Here to help</b><small>We're just a message away</small></div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="section-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Shop by category</h2></div><p>Little discoveries for every part of your day.</p></div>
+      <div class="category-grid">
+        <button class="category-card cat-fashion" data-category="Fashion"><span>01 / STYLE</span><b>Fashion</b><small>Everyday pieces ↗</small></button>
+        <button class="category-card cat-tech" data-category="Technology"><span>02 / TECH</span><b>Technology</b><small>Smart essentials ↗</small></button>
+        <button class="category-card cat-home" data-category="Home"><span>03 / LIVING</span><b>Home & living</b><small>Make it yours ↗</small></button>
+        <button class="category-card cat-beauty" data-category="Beauty"><span>04 / SELF-CARE</span><b>Beauty</b><small>A little glow ↗</small></button>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading shop-heading"><div><p class="eyebrow">THE SHOPORA SELECTION</p><h2>Made to be loved.</h2></div><p>Browse our current favourites.</p></div>
+      <div class="shop-toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-category="All">All products</button>
+          <button class="filter-pill" data-category="Fashion">Fashion</button>
+          <button class="filter-pill" data-category="Technology">Technology</button>
+          <button class="filter-pill" data-category="Home">Home</button>
+          <button class="filter-pill" data-category="Beauty">Beauty</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state hidden" id="emptyState">No products found. Try another search.</p>
+    </section>
+
+    <section class="promo-band" id="about">
+      <div><p class="eyebrow">A NOTE FROM SHOPORA</p><h2>Good design.<br><em>Good feeling.</em></h2></div>
+      <p>We believe shopping should feel easy, inspiring and a little bit delightful. Shopora brings together useful finds and lovely details for your everyday.</p>
+      <a href="#shop" class="text-link">Find your favourite ↗</a>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">THE GOOD STUFF, OCCASIONALLY</p><h2>A little joy in your inbox.</h2>
+      <p>Get updates on new arrivals and special offers.</p>
+      <form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Your email address" required><button class="primary-btn">Sign me up ↗</button></form>
+      <small id="newsletterMessage"></small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#">shopora<span>.</span></a><p>Thoughtful finds for everyday living.</p>
+    <div class="footer-links"><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">Our story</a><a href="mailto:hello@shopora.example">Contact</a></div>
+    <small>© <span id="year"></span> Shopora. Demo storefront for learning purposes.</small>
+  </footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-btn" data-close aria-label="Close">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Shipping and taxes calculated at checkout.</small><button class="primary-btn full-btn" id="checkoutBtn">Continue to checkout ↗</button><button class="continue-link" data-close>Continue shopping</button></div>
+  </aside>
+
+  <div class="modal hidden" id="accountModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <p class="eyebrow">WELCOME TO SHOPORA</p><h2 id="accountTitle">Your account</h2>
+    <div class="auth-tabs"><button class="active" data-auth="login">Sign in</button><button data-auth="register">Create account</button></div>
+    <form id="authForm">
+      <label id="nameLabel" class="hidden">Your name<input id="authName" type="text" placeholder="Full name"></label>
+      <label>Email address<input id="authEmail" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required></label>
+      <button class="primary-btn full-btn" id="authSubmit">Sign in ↗</button>
+    </form>
+    <p class="form-note" id="authMessage">Your demo account is stored only in this browser.</p>
+    <button class="text-link hidden" id="logoutBtn">Sign out</button>
+  </div>
+
+  <div class="modal product-modal hidden" id="productModal">
+    <button class="close-btn modal-close" data-close>×</button><div id="productDetail"></div>
+  </div>
+
+  <div class="modal checkout-modal hidden" id="checkoutModal">
+    <button class="close-btn modal-close" data-close>×</button>
+    <p class="eyebrow">ALMOST YOURS</p><h2>Checkout</h2>
+    <form id="checkoutForm" class="checkout-form">
+      <div class="checkout-fields">
+        <label>Full name<input id="checkoutName" required placeholder="Your name"></label>
+        <label>Email<input id="checkoutEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Phone number<input id="checkoutPhone" type="tel" required placeholder="10-digit mobile number" pattern="[0-9 +()-]{8,15}"></label>
+        <label>Delivery address<textarea id="checkoutAddress" rows="3" required placeholder="House / street / area"></textarea></label>
+        <div class="two-fields"><label>City<input id="checkoutCity" required></label><label>PIN code<input id="checkoutPin" required pattern="[0-9]{6}" maxlength="6"></label></div>
+      </div>
+      <div class="payment-box"><b>Payment method</b><label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery (demo)</label><label class="payment-option"><input type="radio" name="payment" value="Demo online payment"> Demo online payment (no real charge)</label></div>
+      <div class="checkout-total"><span>Order total</span><b id="checkoutTotal">₹0</b></div>
+      <button class="primary-btn full-btn">Place demo order ↗</button>
+      <small class="form-note">Demo only: no real payment is collected and no order is sent to a server.</small>
+    </form>
+  </div>
+
+  <div class="modal success-modal hidden" id="successModal">
+    <div class="success-icon">✓</div><p class="eyebrow">ORDER PLACED</p><h2>Thank you!</h2><p>Your demo order has been created successfully.</p><div class="order-number" id="orderNumber"></div><button class="primary-btn full-btn" id="continueAfterOrder">Continue shopping ↗</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
