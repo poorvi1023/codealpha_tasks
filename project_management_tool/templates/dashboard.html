@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a class="btn" href="{% url 'project_create' %}">+ New project</a>
+</div>
+<section class="stats">
+  <div class="card stat"><small>Total projects</small><strong>{{ total_projects }}</strong></div>
+  <div class="card stat"><small>Total tasks</small><strong>{{ total_tasks }}</strong></div>
+  <div class="card stat done"><small>Completed tasks</small><strong>{{ completed_tasks }}</strong></div>
+  <div class="card stat pending"><small>Pending tasks</small><strong>{{ pending_tasks }}</strong></div>
+</section>
+<h2>Recent projects</h2>
+<div class="grid">
+  {% for project in recent_projects %}{% include "partials/project_card.html" %}
+  {% empty %}<p class="card">No projects yet. Create your first one.</p>{% endfor %}
+</div>
+<h2>Upcoming deadlines</h2>
+<div class="card">
+  {% for task in upcoming %}
+    <a class="list-row" href="{% url 'task_detail' task.pk %}">
+      <span><strong>{{ task.title }}</strong><br><small class="muted">{{ task.project.name }}</small></span>
+      <span class="row">
+        <span class="badge p{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="{% if task.is_overdue %}overdue{% endif %}">{{ task.due_date|date:"d M Y" }}{% if task.is_overdue %} · Overdue{% endif %}</span>
+      </span>
+    </a>
+  {% empty %}<p class="muted">No upcoming deadlines.</p>{% endfor %}
+</div>
+{% endblock %}

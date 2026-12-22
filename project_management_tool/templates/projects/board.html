@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ project.name }}</h1>
+    <p class="muted">{{ project.description|linebreaksbr }}</p>
+  </div>
+  <div class="row">
+    <a class="btn" href="{% url 'task_create' project.pk %}">+ New task</a>
+    <a class="btn btn-ghost" href="{% url 'project_members' project.pk %}">Members</a>
+    {% if project.owner_id == user.id %}
+      <a class="btn btn-ghost" href="{% url 'project_edit' project.pk %}">Edit</a>
+      <a class="btn btn-danger" href="{% url 'project_delete' project.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+<div class="card">
+  <div class="row between">
+    <span>Progress: <strong>{{ project.progress }}%</strong> ({{ project.task_done }}/{{ project.task_total }})</span>
+    <span class="avatars">{% for m in members %}<span class="avatar" title="{{ m.username }}">{{ m.username|slice:":2"|upper }}</span>{% endfor %}</span>
+  </div>
+  <progress max="100" value="{{ project.progress }}"></progress>
+</div>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search tasks">
+  <select name="priority" aria-label="Priority">
+    <option value="">All priorities</option>
+    {% for value, label in priorities %}<option value="{{ value }}" {% if selected_priority == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <select name="assignee" aria-label="Assigned user">
+    <option value="">Everyone</option>
+    {% for m in members %}<option value="{{ m.pk }}" {% if selected_assignee == m.pk|stringformat:"s" %}selected{% endif %}>{{ m.username }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-ghost" type="submit">Filter</button>
+  <a href="{% url 'project_board' project.pk %}">Clear</a>
+</form>
+<div class="board">
+  {% for value, label, tasks in columns %}
+  <section class="column col-{{ value }}" data-status="{{ value }}">
+    <h2>{{ label }} <span class="count">{{ tasks|length }}</span></h2>
+    {% for task in tasks %}
+    <article class="task p{{ task.priority }}" draggable="true" data-url="{% url 'task_status' task.pk %}">
+      <a class="task-title" href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+      <div class="row">
+        <span class="badge p{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="badge s-{{ task.status }}">{{ task.get_status_display }}</span>
+      </div>
+      <small>Assigned: {{ task.assignee.username|default:"Unassigned" }}</small>
+      <small class="{% if task.is_overdue %}overdue{% endif %}">Deadline: {{ task.due_date|date:"d M Y"|default:"None" }}</small>
+      <form method="post" action="{% url 'task_status' task.pk %}" class="row">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="status" aria-label="Status">
+          {% for v, l in statuses %}<option value="{{ v }}" {% if v == task.status %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-small" type="submit">Move</button>
+      </form>
+    </article>
+    {% empty %}<p class="muted">No tasks</p>{% endfor %}
+    <a class="add-link" href="{% url 'task_create' project.pk %}?status={{ value }}">+ Add task</a>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

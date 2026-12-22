@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card auth-card">
+  <h1>Welcome back</h1>
+  <p class="muted">Log in to TaskFlow</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "partials/fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-block" type="submit">Log in</button>
+  </form>
+  <p>No account? <a href="{% url 'register' %}">Register</a></p>
+</div>
+{% endblock %}

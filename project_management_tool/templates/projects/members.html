@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ project.name }}: members</h1>
+  <a class="btn btn-ghost" href="{% url 'project_board' project.pk %}">Back to board</a>
+</div>
+<div class="card narrow">
+  {% for m in memberships %}
+  <div class="list-row">
+    <span><strong>{{ m.user.get_full_name|default:m.user.username }}</strong><br><small class="muted">@{{ m.user.username }}{% if m.user == project.owner %} · Owner{% endif %}</small></span>
+    {% if is_owner and m.user != project.owner %}
+    <form method="post" action="{% url 'member_remove' project.pk m.user_id %}" data-confirm="Remove this member?">
+      {% csrf_token %}<button class="btn btn-danger btn-small" type="submit">Remove</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% if is_owner %}
+<div class="card narrow">
+  <form method="post">
+    {% csrf_token %}
+    {% include "partials/fields.html" %}
+    <button class="btn" type="submit">Add member</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

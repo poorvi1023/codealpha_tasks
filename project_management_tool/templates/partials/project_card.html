@@ -1,0 +1,9 @@
+<a class="card project-card" href="{% url 'project_board' project.pk %}">
+  <h3>{{ project.name }}</h3>
+  <p class="muted">{{ project.description|default:"No description yet."|truncatechars:90 }}</p>
+  <progress max="100" value="{{ project.progress }}">{{ project.progress }}%</progress>
+  <div class="row between">
+    <small>{{ project.task_done }}/{{ project.task_total }} tasks · {{ project.progress }}%</small>
+    <span class="avatars">{% for m in project.members.all|slice:":4" %}<span class="avatar" title="{{ m.username }}">{{ m.username|slice:":2"|upper }}</span>{% endfor %}</span>
+  </div>
+</a>
